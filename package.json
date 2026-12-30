@@ -1,0 +1,72 @@
+{
+  "name": "cli-sapf",
+  "version": "0.1.0",
+  "description": "Sync Antigravity Project Folder — CLI inspired by clasp to synchronize local folders to Google Drive via Drive API v3",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "sapf": "./dist/bin/sapf.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsx src/bin/sapf.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src tests",
+    "format": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"tests/**/*.ts\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run typecheck && npm run lint && npm test && npm run build"
+  },
+  "keywords": [
+    "google-drive",
+    "sync",
+    "cli",
+    "clasp",
+    "sapf",
+    "drive-api",
+    "oauth2",
+    "byoc"
+  ],
+  "author": "St3ph-fr",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/St3ph-fr/cli-sapf.git"
+  },
+  "bugs": {
+    "url": "https://github.com/St3ph-fr/cli-sapf/issues"
+  },
+  "homepage": "https://github.com/St3ph-fr/cli-sapf#readme",
+  "dependencies": {
+    "@googleapis/drive": "^28.0.0",
+    "@inquirer/prompts": "^8.8.2",
+    "commander": "^15.1.0",
+    "google-auth-library": "^11.4.1",
+    "ignore": "^7.0.18",
+    "mime-types": "^3.0.2",
+    "open": "^11.0.4",
+    "picocolors": "^1.1.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/mime-types": "^3.0.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.18",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.79.0",
+    "vitest": "^5.1.2"
+  }
+}
