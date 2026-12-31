@@ -31,5 +31,6 @@ export interface DriveApi {
   createFolder(name: string, parentId?: string): Promise<DriveItem>;
   uploadFile(input: UploadFileInput): Promise<DriveItem>;
   updateFile(input: UpdateFileInput): Promise<DriveItem>;
+  downloadFile(fileId: string, destinationPath: string): Promise<void>;
   trashItem(fileId: string): Promise<void>;
 }

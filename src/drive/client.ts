@@ -1,4 +1,8 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
+import fsp from 'node:fs/promises';
+import path from 'node:path';
+import { pipeline } from 'node:stream/promises';
 import { drive as createDriveClient, type drive_v3 } from '@googleapis/drive';
 import { type OAuth2Client } from 'google-auth-library';
 import { SapfError } from '../utils/errors.js';
@@ -221,6 +225,28 @@ export class GoogleDriveClient implements DriveApi {
       });
       return toDriveItem(response.data);
     }, `updateFile(${input.fileId})`);
+  }
+
+  async downloadFile(fileId: string, destinationPath: string): Promise<void> {
+    await fsp.mkdir(path.dirname(destinationPath), { recursive: true });
+    await withRetry(async () => {
+      const tmpPath = `${destinationPath}.sapf-tmp-${crypto.randomBytes(6).toString('hex')}`;
+      try {
+        const response = await this.drive.files.get(
+          {
+            fileId,
+            alt: 'media',
+            supportsAllDrives: true,
+          },
+          { responseType: 'stream' },
+        );
+        await pipeline(response.data, fs.createWriteStream(tmpPath));
+        await fsp.rename(tmpPath, destinationPath);
+      } catch (error) {
+        await fsp.rm(tmpPath, { force: true }).catch(() => undefined);
+        throw error;
+      }
+    }, `downloadFile(${fileId})`);
   }
 
   async trashItem(fileId: string): Promise<void> {

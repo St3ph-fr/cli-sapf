@@ -5,6 +5,7 @@ import { runLoginCommand } from './commands/login.js';
 import { runLogoutCommand } from './commands/logout.js';
 import { runOpenCommand } from './commands/open.js';
 import { runProfilesCommand } from './commands/profiles.js';
+import { runPullCommand } from './commands/pull.js';
 import { runPushCommand } from './commands/push.js';
 import { runSetupCommand } from './commands/setup.js';
 import { runStatusCommand } from './commands/status.js';
@@ -292,6 +293,44 @@ export function createCli(): Command {
       }) => {
         const globalOpts = getGlobal();
         await runPushCommand(
+          {
+            target: cmdOpts.target,
+            all: cmdOpts.all,
+            dryRun: cmdOpts.dryRun,
+            delete: cmdOpts.delete,
+            force: cmdOpts.force,
+            concurrency: cmdOpts.concurrency,
+            authPath: globalOpts.auth,
+            creds: globalOpts.creds,
+          },
+          makeLogger(),
+        );
+      },
+    );
+
+  program
+    .command('pull')
+    .description('Synchronize Google Drive files to local directory (Drive -> local)')
+    .option('-t, --target <name>', 'Target to pull (defaults to defaultTarget)')
+    .option('--all', 'Pull from all targets defined in .sapf.json')
+    .option('--dry-run', 'Preview planned local changes without downloading or deleting files')
+    .option(
+      '--delete',
+      'Delete local files and empty folders absent from Drive (ignored files are preserved)',
+    )
+    .option('--force', 'Re-download files even when MD5 checksums match')
+    .option('--concurrency <n>', 'Max parallel downloads/API calls', parsePositiveInt, 4)
+    .action(
+      async (cmdOpts: {
+        target?: string;
+        all?: boolean;
+        dryRun?: boolean;
+        delete?: boolean;
+        force?: boolean;
+        concurrency?: number;
+      }) => {
+        const globalOpts = getGlobal();
+        await runPullCommand(
           {
             target: cmdOpts.target,
             all: cmdOpts.all,

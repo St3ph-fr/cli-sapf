@@ -99,6 +99,14 @@ class FakeDriveApi implements DriveApi {
     return { ...existing };
   }
 
+  async downloadFile(fileId: string, destinationPath: string): Promise<void> {
+    const existing = this.items.get(fileId);
+    if (!existing) throw new Error(`File not found: ${fileId}`);
+    this.callLog.push(`downloadFile:${fileId}`);
+    await fs.mkdir(path.dirname(destinationPath), { recursive: true });
+    await fs.writeFile(destinationPath, existing.content ?? Buffer.alloc(0));
+  }
+
   async trashItem(fileId: string): Promise<void> {
     const existing = this.items.get(fileId);
     if (!existing) throw new Error(`Item not found: ${fileId}`);

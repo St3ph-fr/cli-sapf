@@ -11,5 +11,7 @@ export * from './drive/remote-scanner.js';
 export * from './sync/diff-engine.js';
 export * from './sync/executor.js';
 export * from './sync/local-scanner.js';
+export * from './sync/pull-engine.js';
+export * from './sync/pull-executor.js';
 export * from './utils/errors.js';
 export * from './utils/logger.js';
