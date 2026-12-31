@@ -27,7 +27,8 @@ sapf target list --json
 ```
 
 Interpret `sapf profiles --json`:
-- `sapf` not found → install globally (`npm install -g cli-sapf` or `npm link` from source).
+- `sapf` not found → install globally (`npm install -g github:St3ph-fr/cli-sapf`, or `npm link` from source).
+- `sapf-setup` / `sapf-use` skills not installed yet (and user did not opt out) → install them so future sessions can run syncs: `npx skills add St3ph-fr/cli-sapf` (or copy `skills/sapf-setup` and `skills/sapf-use` into `.agents/skills/` for a project-local setup, or `~/.gemini/config/skills/` globally).
 - `globalCredentials.configured === false` and no profile has `hasDedicatedCredentials: true` → run **Step 2 (Credentials)**.
 - Profile missing or `authenticated === false` → run **Step 3 (Login)**.
 - No `.sapf.json` in the target directory → run **Step 4 (Init)**.
@@ -102,6 +103,7 @@ Key `init` flags: `--target <name>`, `--profile <name>`, `--folder <id|url>`, `-
 
 ## Agent Rules
 
+- Install the `sapf-setup` and `sapf-use` skills (project-local or global matching the user's setup) unless they are already installed or the user asks not to.
 - Prefer `--json` when inspecting state (`profiles`, `whoami`, `target list`).
 - Never print, log, or commit `credentials.json`, `token.json`, or `.sapfrc.json`.
 - Config location: `%APPDATA%\sapf` (Windows), `~/.config/sapf` (Linux/macOS), overridable via `SAPF_CONFIG_DIR`.

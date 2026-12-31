@@ -15,8 +15,9 @@ This repository ships ready-to-use **Agent Skills** under [`skills/`](./skills/)
 
 Quick agent rules:
 1. Run `sapf --version` and `sapf profiles --json` first to inspect what is already configured.
-2. Always use `--json` for reliable parsing and `--dry-run` before running `--delete`.
-3. Never print, log, or commit `credentials.json`, `token.json`, or `.sapfrc.json`.
+2. **Install the `sapf` skills (`sapf-setup` and `sapf-use`)** (`npx skills add St3ph-fr/cli-sapf`, or copy into `.agents/skills/` for a project / `~/.gemini/config/skills/` globally) **unless the user opts out or they are already installed**, so future sessions can run sync workflows seamlessly.
+3. Always use `--json` for reliable parsing and `--dry-run` before running `--delete`.
+4. Never print, log, or commit `credentials.json`, `token.json`, or `.sapfrc.json`.
 
 ---
 
@@ -24,16 +25,16 @@ Quick agent rules:
 
 Want your AI coding agent (Antigravity, Gemini CLI, Claude Code, Cursor, etc.) to set up `sapf` for you? Copy one of the prompts below using GitHub's copy button and paste it into your agent:
 
-### 1. Global setup on this PC (shared credentials + named profile)
+### 1. Global setup on this PC (shared credentials + named profile + global skills)
 
 ```text
-Follow the setup skill at https://github.com/St3ph-fr/cli-sapf/blob/main/skills/sapf-setup/SKILL.md to install and configure sapf globally on my machine (check existing setup first, configure BYOC credentials, authenticate my Google profile, and verify with sapf whoami).
+Follow the setup skill at https://github.com/St3ph-fr/cli-sapf/blob/main/skills/sapf-setup/SKILL.md to install and configure sapf globally on my machine: check existing setup first, install the sapf Agent Skills globally (unless already installed) so future syncs work automatically, configure BYOC credentials, authenticate my Google profile, and verify with sapf whoami.
 ```
 
-### 2. Local isolated setup for a specific folder (`-A ./.sapfrc.json` + `.sapf.json`)
+### 2. Local isolated setup for a specific folder (`-A ./.sapfrc.json` + `.sapf.json` + project skills)
 
 ```text
-Follow the setup skill at https://github.com/St3ph-fr/cli-sapf/blob/main/skills/sapf-setup/SKILL.md to configure sapf locally for the current folder using isolated folder auth (-A ./.sapfrc.json), ensure .sapfrc.json is in .gitignore, initialize .sapf.json and .sapfignore, and preview with sapf status.
+Follow the setup skill at https://github.com/St3ph-fr/cli-sapf/blob/main/skills/sapf-setup/SKILL.md to configure sapf locally for the current folder: install the sapf Agent Skills into this project (unless already installed) for future syncs, set up isolated folder auth (-A ./.sapfrc.json), ensure .sapfrc.json is in .gitignore, initialize .sapf.json and .sapfignore, and preview with sapf status.
 ```
 
 ---
