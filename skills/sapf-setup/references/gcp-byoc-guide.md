@@ -13,7 +13,10 @@ Follow these steps when the user does not yet have a `credentials.json` file for
    `https://console.cloud.google.com/auth/clients`
    - Click **Create Client** → Application type: **Desktop app**.
    - Download the JSON file (`credentials.json`).
-5. **Register it with `sapf`**:
+5. **Add your Google account as a developer / test user** in **Google Auth Platform → Audience**:
+   `https://console.cloud.google.com/auth/audience`
+   - Ensure your Google account email is added so it is authorized to authenticate with this OAuth client.
+6. **Register it with `sapf`**:
    ```bash
    sapf setup --creds <path/to/credentials.json> --no-open
    ```

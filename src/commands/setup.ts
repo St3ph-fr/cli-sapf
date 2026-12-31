@@ -38,12 +38,16 @@ export async function runSetupCommand(
   if (!credsPath) {
     logger.info(pc.bold('\nsapf — Google Cloud OAuth 2.0 (BYOC) Setup\n'));
     logger.info('Follow these steps in Google Cloud Console:');
-    logger.info(`  1. Enable the Google Drive API: ${pc.cyan(GCP_DRIVE_API_URL)}`);
+    logger.info(`  1. Select or create a GCP project: ${pc.cyan('https://console.cloud.google.com/')}`);
+    logger.info(`  2. Enable the Google Drive API: ${pc.cyan(GCP_DRIVE_API_URL)}`);
     logger.info(
-      `  2. Set Google Auth Platform Audience to ${pc.bold('Production')} (avoids 7-day refresh token expiry): ${pc.cyan(GCP_OAUTH_AUDIENCE_URL)}`,
+      `  3. Set Google Auth Platform Audience to ${pc.bold('Production')} (avoids 7-day refresh token expiry): ${pc.cyan(GCP_OAUTH_AUDIENCE_URL)}`,
     );
     logger.info(
-      `  3. Create an OAuth Client ID of type ${pc.bold('Desktop app')} and download its JSON: ${pc.cyan(GCP_OAUTH_CLIENTS_URL)}\n`,
+      `  4. Create an OAuth Client ID of type ${pc.bold('Desktop app')} and download its JSON: ${pc.cyan(GCP_OAUTH_CLIENTS_URL)}`,
+    );
+    logger.info(
+      `  5. Add your Google account as a ${pc.bold('developer / test user')} under Audience: ${pc.cyan(GCP_OAUTH_AUDIENCE_URL)}\n`,
     );
 
     if (options.open !== false && process.stdin.isTTY) {
